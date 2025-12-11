@@ -97,6 +97,60 @@ Die Aufgabe ist so gestaltet, dass sie in ca. 1 Stunde lösbar ist und Bereiche 
 
 ---
 
+## 🧩 Zusatzaufgabe für zukünftige Laravel Lead Developer (Optional)
+
+Diese Zusatzaufgabe ist **optional** und richtet sich an Bewerber:innen für eine Senior- / Lead-Rolle. Sie erweitert die ursprüngliche Coding Challenge um Themen wie **Authorization**, **Tests**, **API Resources** und **Konfiguration**.
+
+### 1. Authorization & User-Kontext
+
+Erweitere die bestehende Lösung um Benutzerkontext und Zugriffskontrolle:
+
+- Jedes Training erhält einen `user_id` und gehört somit zu einem Benutzer.
+- Die Route `POST /training-times` darf nur von **authentifizierten** Nutzern genutzt werden.
+- Implementiere eine **Policy oder Gate**, das sicherstellt:
+  - Nutzer können nur **eigene Trainings** erstellen und lesen.
+- Passe Modelle entsprechend an:
+  - `User hasMany Trainings`
+  - `Training belongsTo User`
+
+*Hinweis: Jeder Laravel-Auth-Mechanismus (Sanctum, Session etc.) ist erlaubt. Fokus liegt auf sauberer Authorization.*
+
+### 2. API Resources
+
+Nutze Laravel API Resources für eine saubere Response-Struktur:
+
+- Implementiere eine `TrainingResource` zur Darstellung eines Trainings.
+- Optional: Implementiere eine `TrainingCollection`.
+- Verwende die Resource im Controller anstelle von Arrays oder direkten Models.
+
+### 3. Konfiguration statt Magic Numbers
+
+Lagere zentrale Werte in eine Config-Datei aus, z. B. `config/training.php`:
+
+- Zeitraum der Generierung (z. B. 4 Wochen)
+- Maximale erlaubte Anzahl an `training_times` (aktuell: 5)
+- Optional: Standard-Zeitzone oder weitere anpassbare Parameter
+
+Nutze diese Config-Werte in der Anwendung, statt feste Werte im Code zu verwenden.
+
+### 4. Tests
+
+Erstelle automatisierte Tests, die die Kernlogik validieren:
+
+#### Feature-Tests
+- Training-Erstellung mit gültigem Input
+- Fehlender Login → 401
+- Authorization: Ein Benutzer darf nicht auf Trainings anderer zugreifen
+
+#### Unit-/Integrationstests
+- korrekte Generierung der Trainings im gewünschten Zeitraum
+- korrekte Trennung zwischen synchronen und asynchronen Trainings
+- Verhalten bei leeren oder fehlerhaften `training_times`
+
+Nutze dabei typische Laravel-Test-Tools: `actingAs`, `RefreshDatabase`, Factories etc.
+
+---
+
 ## 🧱 Vorgaben & Hinweise
 
 Nutze:
