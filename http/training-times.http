@@ -1,0 +1,11 @@
+### create trainings
+POST http://ecovery.ddev.site/api/training-times
+Content-Type: application/json
+Accept: application/json
+
+{
+    "training_times": [
+        { "hours": 19, "minutes": 0, "weekday": 4 },
+        { "hours": 19, "minutes": 0, "weekday": 5 }
+    ]
+}
